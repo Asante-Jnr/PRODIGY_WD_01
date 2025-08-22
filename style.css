@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #fff;
+  color: #333;
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #1c1936;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
+}
+
+nav.scrolled {
+  background-color: #1c2936;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+nav .logo {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: default;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #ffa500;
+  background-color: rgba(255, 165, 0, 0.2);
+}
+
+/* Hero Section */
+#hero {
+  height: 60vh;
+  background: url('spacecode 111.png') no-repeat center center/cover;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+#hero h1 {
+  font-size: 54px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+#hero p {
+  color: black;
+  font-size: 26px;
+  font-weight: bold;
+  /*text-shadow: 1px 1px 4px rgba(0,0,0,0.6);*/
+}
+
+/* Sections */
+section {
+  /*max-width: 900px;*/
+  margin: 30px auto;
+  padding: 100px 30px;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2 {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+  font-weight: 700;
+}
+
+section p {
+  font-size: 18px;
+  color: #444;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+#feature ul {
+  list-style: none;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding-left: 0;
+  color: #333;
+}
+
+#feature ul li {
+  font-size: 18px;
+  margin-bottom: 15px;
+  padding-left: 25px;
+  position: relative;
+  line-height: 1.5;
+}
+
+#feature ul li strong {
+  color: #ffa500;
+}
+
+#feature ul li::before {
+  content: '✔';
+  position: absolute;
+  left: 0;
+  color: #ffa500;
+  font-weight: bold;
+}
+
+/* Contact */
+#contact address {
+  max-width: 400px;
+  margin: 0 auto 30px;
+  font-style: normal;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.5;
+  text-align: center;
+}
+
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form textarea:focus {
+  border-color: #ffa500;
+  outline: none;
+}
+
+form button {
+  background-color: #ffa500;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+form button:hover {
+  background-color: #cc8400;
+}
+
+#pagefooter {
+  background-color: #1c2936;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px;
+  color: #fff;
+}
+
+/* Responsive Navigation - optional for smaller screens */
+@media(max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    background-color: #333;
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    width: 200px;
+    height: calc(100vh - 60px);
+    padding-top: 20px;
+    transition: right 0.3s ease;
+    border-radius: 0 0 0 8px;
+  }
+
+  nav ul.open {
+    right: 0;
+  }
+
+  nav ul li {
+    margin: 20px 0;
+  }
+}
+
+
